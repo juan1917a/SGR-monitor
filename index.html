@@ -118,6 +118,7 @@
 <div class="tabs">
   <button class="tab active" onclick="showPage('p1',this)">Resumen del Sistema</button>
   <button class="tab" onclick="showPage('p2',this)">Análisis por SGR</button>
+  <button class="tab" onclick="showPage('p3',this)">Scoring Propio</button>
 </div>
 
 <div class="filters">
@@ -808,6 +809,346 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   });
 });
+</script>
+
+<div class="page" id="p3">
+<style>
+.sc-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:14px}
+.sc-card h3{font-size:15px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.sc-tier{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600;display:inline-block}
+.sc-t1{background:rgba(10,172,35,0.12);color:#0aac23}.sc-t2{background:rgba(37,125,224,0.12);color:#5b9fff}
+.sc-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 10px}
+.sc-meta b{color:var(--text)}
+.sc-sect{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin:10px 0 4px}
+.sc-trend{font-size:12px;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:6px;margin:4px 0;line-height:1.6}
+.sc-tag{display:inline-block;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:500;margin-right:3px}
+.sc-tg{background:rgba(10,172,35,0.12);color:#0aac23}.sc-tr{background:rgba(255,107,74,0.12);color:#ff6b4a}.sc-ty{background:rgba(240,160,69,0.12);color:#f0a045}
+.sc-ul{margin:4px 0;padding-left:18px;list-style:none}
+.sc-ul li{margin-bottom:3px;font-size:12px;line-height:1.5}
+.sc-ul li:before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.sc-box{background:rgba(91,127,255,0.06);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
+.sc-box h2{font-size:16px;font-weight:600;margin:0 0 10px}
+.sc-lim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.sc-lim{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.sc-lim .n{font-size:11px;font-weight:500;color:var(--muted)}
+.sc-lim .v{font-size:22px;font-weight:600;margin:4px 0}
+.sc-lim .l{font-size:12px;font-weight:600}
+.sc-g{color:#0aac23}.sc-r{color:#ff6b4a}
+.sc-gauges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 4px}
+.sc-gauge{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.sc-gauge .g-label{font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.sc-gauge .g-val{font-size:16px;font-weight:700;margin-bottom:1px}
+.sc-gauge .g-delta{font-size:10px;font-weight:500;margin-bottom:4px}
+.sc-gauge .g-spark{height:24px}
+</style>
+
+<div class="sc-box">
+<h2>Scoring SGR v9 — Modelo Propio</h2>
+<p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">Calificación crediticia = dato informativo (no pesa). Auditor Big 4 confirmado en CNV = requisito excluyente para Tier 1.<br>Factores del scoring: <b style="color:var(--text)">Tamaño</b> (hasta -20pts) > <b style="color:var(--text)">Mora</b> (hasta +25pts) > <b style="color:var(--text)">Apalancamiento</b> (hasta +20pts). Score más bajo = mejor. Piso = 0.</p>
+</div>
+
+<div class="sc-lim-grid">
+<div class="sc-lim"><div class="n">Tier 1</div><div class="v sc-g">3</div><div class="l sc-g">6%</div></div>
+<div class="sc-lim"><div class="n">Tier 2</div><div class="v" style="color:#5b9fff">4</div><div class="l" style="color:#5b9fff">5%</div></div>
+<div class="sc-lim"><div class="n">Tier 3</div><div class="v" style="color:var(--muted)">29</div><div class="l" style="color:var(--muted)">0%</div></div>
+<div class="sc-lim"><div class="n">Tier 4</div><div class="v" style="color:var(--amber)">2</div><div class="l" style="color:var(--muted)">0%</div></div>
+<div class="sc-lim"><div class="n">Tier 5</div><div class="v sc-r">3</div><div class="l" style="color:var(--muted)">0%</div></div>
+</div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t1">T1 · 6%</span> GARANTIZAR</h3>
+<div class="sc-meta"><span><b>Deloitte ✓</b></span><span>AAA (FIX) · AA(arg) FIX LP</span></div>
+<div class="sc-gauges" data-sgr="GARANTIZAR S.G.R."></div>
+<div class="sc-sect">📈 Tendencia (34 meses)</div>
+<div class="sc-trend">Mora: 3.7% → 8.7% → 14.3% <span class="sc-r">↑+5.6pp 12m</span> (estabilizó últimos 6m: +0.3pp)<br>
+Apal: 3.74x → 3.02x <span class="sc-g">↓-0.72x</span> · FC: 68B → 366B <span class="sc-g">↑5.4x</span></div>
+<div class="sc-sect">Informe FIX (ene-2025)</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> Líder de mercado: 34% del riesgo vivo, 64% de PyMEs asistidas</li>
+<li><span class="sc-tag sc-tg">+</span> Baja concentración: top 10 avalados = 2.1% del RV</li>
+<li><span class="sc-tag sc-tg">+</span> Socio protector: <b>Banco de la Nación Argentina</b></li>
+<li><span class="sc-tag sc-tg">+</span> Inversiones líquidas: 1.8x RV a vencer en 90d</li>
+<li><span class="sc-tag sc-tr">−</span> Resultado operativo negativo a 9M24</li>
+<li><span class="sc-tag sc-tr">−</span> Plazo promedio garantías: 3.5 años (alto vs sistema)</li>
+<li><span class="sc-tag sc-ty">⚠</span> Presión de downgrade: deterioro de calidad + suba persistente de apalancamiento</li>
+</ul>
+</div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t1">T1 · 6%</span> ACINDAR PYMES</h3>
+<div class="sc-meta"><span><b>EY ✓</b></span><span>AAA.ar (Mdy) · AA-(arg) FIX LP</span></div>
+<div class="sc-gauges" data-sgr="ACINDAR PYMES S.G.R."></div>
+<div class="sc-sect">📈 Tendencia</div>
+<div class="sc-trend">Mora: 0.8% → 5.5% → 17.6% <span class="sc-r">↑+12.1pp 12m ↑+2.4pp 6m</span> ⚠ acelerando<br>
+Apal: 2.90x → 2.65x <span class="sc-g">↓-0.25x</span> · FC: 40B → 206B <span class="sc-g">↑5.1x</span></div>
+<div class="sc-sect">Informe FIX (jul-2024) + Moody's (dic-2024)</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> 2da SGR del sistema: 13.3% del RV (1ra privada)</li>
+<li><span class="sc-tag sc-tg">+</span> Socio protector: <b>Acindar Grupo ArcelorMittal</b> (31% del RV)</li>
+<li><span class="sc-tag sc-tg">+</span> Apal bajo: 2.65x (cómodo vs 4x regulatorio)</li>
+<li><span class="sc-tag sc-tr">−</span> <b>Mora acelerando fuerte</b>: 0.8% → 17.6% en 34 meses</li>
+<li><span class="sc-tag sc-tr">−</span> Liquidez inmediata cayó: 1.01x (desde 1.81x)</li>
+<li><span class="sc-tag sc-tr">−</span> Concentración: 31% del RV en cadena Acindar</li>
+<li><span class="sc-tag sc-tr">−</span> Recovery 0% en último período (vs 416% año anterior)</li>
+</ul>
+</div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t1">T1 · 6%</span> DON MARIO</h3>
+<div class="sc-meta"><span><b>EY ⚠</b></span><span>AA (FIX)</span></div>
+<div class="sc-gauges" data-sgr="DON MARIO S.G.R."></div>
+<div class="sc-sect">📈 Tendencia</div>
+<div class="sc-trend">Mora: 0.8% → 3.3% → 5.0% <span style="color:var(--amber)">↑+1.7pp 12m</span> (moderada)<br>
+Apal: 2.94x → 2.94x <span class="sc-g">→ estable</span> · FC: 4.3B → 11.1B <span class="sc-g">↑2.6x</span></div>
+<div class="sc-sect">Observaciones</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> Mejor mora del T1: solo 5% (bien controlada)</li>
+<li><span class="sc-tag sc-tg">+</span> Cadena de valor agro (semillera Don Mario)</li>
+<li><span class="sc-tag sc-ty">⚠</span> Fondo chico: $11B (0.8% market share)</li>
+<li><span class="sc-tag sc-ty">⚠</span> Auditor EY: pendiente confirmar último balance CNV</li>
+<li><span class="sc-tag sc-ty">⚠</span> No calificada por Moody's</li>
+</ul>
+</div>
+
+<div style="height:1px;background:var(--border);margin:20px 0"></div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t2">T2 · 5%</span> ARGENPYMES</h3>
+<div class="sc-meta"><span>Crowe ✓</span><span>AA+.ar (Mdy)</span></div>
+<div class="sc-gauges" data-sgr="ARGENPYMES S.G.R."></div>
+<div class="sc-sect">📈 Tendencia</div>
+<div class="sc-trend">Mora: 1.6% → 5.9% → 17.5% <span class="sc-r">↑+11.6pp 12m ↑+5.4pp 6m</span> ⚠⚠ acelerando rápido<br>
+Apal: 3.15x → 3.17x <span style="color:var(--amber)">→ estable</span> · FC: 32B → 201B <span class="sc-g">↑6.3x</span></div>
+<div class="sc-sect">Informe Moody's (oct-2024)</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> 3ra SGR del sistema: 10.6% del RV</li>
+<li><span class="sc-tag sc-tg">+</span> Socio protector: <b>Allaria</b> (48.9% del FDR) — ALyC líder</li>
+<li><span class="sc-tag sc-tg">+</span> Recovery histórica: 94.4% promedio 5 años</li>
+<li><span class="sc-tag sc-tg">+</span> Parte de "Allaria Pymes" (Argenpymes + Pyme Aval + Afianzar + Crear)</li>
+<li><span class="sc-tag sc-tr">−</span> <b>Mora acelerando MUY rápido</b>: +5.4pp en 6 meses</li>
+<li><span class="sc-tag sc-tr">−</span> 10.6% de MiPyMEs con alguna irregularidad</li>
+<li><span class="sc-tag sc-ty">⚠</span> Sin Big 4 → no puede subir a T1</li>
+</ul>
+</div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t2">T2 · 5%</span> POTENCIAR</h3>
+<div class="sc-meta"><span>Piccardo</span><span>AA+.ar (Mdy)</span></div>
+<div class="sc-gauges" data-sgr="POTENCIAR S.G.R."></div>
+<div class="sc-sect">📈 Tendencia</div>
+<div class="sc-trend">Mora: 0.9% → 2.8% → 3.8% <span class="sc-g">↑+1.0pp 12m</span> (controlada — la mejor del top 7)<br>
+Apal: 2.75x → 2.90x <span class="sc-g">→ estable</span> · FC: 20B → 100B <span class="sc-g">↑5.0x</span></div>
+<div class="sc-sect">Observaciones</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> <b>Mejor mora de las 7</b>: 3.8% — la única por debajo de 5%</li>
+<li><span class="sc-tag sc-tg">+</span> AA+.ar Moody's (confirmado nov-2025)</li>
+<li><span class="sc-tag sc-tg">+</span> Apalancamiento cómodo: 2.90x</li>
+<li><span class="sc-tag sc-tg">+</span> Crecimiento explosivo: 5x en 34 meses</li>
+<li><span class="sc-tag sc-ty">⚠</span> Auditor local (Piccardo) → no puede subir a T1</li>
+<li><span class="sc-tag sc-ty">⚠</span> Si tuviera Big 4 sería la mejor candidata a T1</li>
+</ul>
+</div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t2">T2 · 5%</span> GARANTÍAS BIND</h3>
+<div class="sc-meta"><span>BDO</span><span>AA (FIX)</span></div>
+<div class="sc-gauges" data-sgr="GARANTIAS BIND S.G.R."></div>
+<div class="sc-sect">📈 Tendencia</div>
+<div class="sc-trend">Mora: 1.0% → 3.7% → 12.5% <span class="sc-r">↑+8.8pp 12m</span><br>
+Apal: 3.05x → 2.87x <span class="sc-g">↓-0.18x</span> · FC: 10.3B → 63.9B <span class="sc-g">↑6.2x</span></div>
+<div class="sc-sect">Informe FIX (sep-2024)</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> Respaldo Grupo BIND (48.6% acciones, 56% aportes FDR)</li>
+<li><span class="sc-tag sc-tg">+</span> Suba de calificación: de AA-(arg) a AA(arg)</li>
+<li><span class="sc-tag sc-tg">+</span> Compró Confiables SGR (abr-2026) — expande base</li>
+<li><span class="sc-tag sc-tr">−</span> Irregulares subieron: 2.8% (desde 1.0% en dic-2023)</li>
+<li><span class="sc-tag sc-tr">−</span> Rentabilidad ajustada: gastos consumen 91% de ingresos</li>
+<li><span class="sc-tag sc-tr">−</span> 15% del portfolio en CEDEARs (riesgo equity)</li>
+<li><span class="sc-tag sc-ty">⚠</span> Dependencia del Grupo BIND y Banco Industrial</li>
+</ul>
+</div>
+
+<div class="sc-card">
+<h3><span class="sc-tier sc-t2">T2 · 5%</span> FINTECH</h3>
+<div class="sc-meta"><span>Lisicki Litvin ✓</span><span>AA (FIX)</span></div>
+<div class="sc-gauges" data-sgr="FINTECH S.G.R."></div>
+<div class="sc-sect">📈 Tendencia</div>
+<div class="sc-trend">Mora: 0.9% → 7.9% → 15.3% <span class="sc-r">↑+7.4pp 12m</span> (pero estabilizó últimos 6m: -0.9pp)<br>
+Apal: 3.31x → 3.21x <span class="sc-g">↓-0.10x</span> · FC: 10.9B → 55B <span class="sc-g">↑5.0x</span></div>
+<div class="sc-sect">Observaciones</div>
+<ul class="sc-ul">
+<li><span class="sc-tag sc-tg">+</span> 5ta SGR por RV: 4.9% del sistema</li>
+<li><span class="sc-tag sc-tg">+</span> Mora estabilizando (inflexión en últimos 6m)</li>
+<li><span class="sc-tag sc-ty">⚠</span> Apal cercano al borde: 3.21x (cerca de 3.2x)</li>
+<li><span class="sc-tag sc-ty">⚠</span> No calificada por Moody's</li>
+</ul>
+</div>
+
+<div style="height:1px;background:var(--border);margin:20px 0"></div>
+
+<div class="sc-card" style="border-left:3px solid var(--accent)">
+<h3 style="font-size:14px">📊 Contexto del Sistema (Moody's jun-2026)</h3>
+<ul class="sc-ul">
+<li>Mora del sistema subió a 4.6% de RV en abril 2026 (desde 2.8% a fin 2025)</li>
+<li>Moody's espera <b>más presión en el corto plazo</b>, luego convergencia a ~4% histórico</li>
+<li>Sectores más presionados: comercio, industria y agro (81% del RV)</li>
+<li>Top 5 SGR concentran 71% del riesgo vivo</li>
+<li>Inversiones del FDR: 55% en bonos soberanos</li>
+<li>Normalización será gradual — 2/3 del RV está en canal bancario (amortización más larga)</li>
+</ul>
+</div>
+
+<div class="section">
+<div class="section-title" style="cursor:pointer;user-select:none" onclick="var c=this.nextElementSibling;var a=this.querySelector('.toggle-arr');if(c.style.display==='none'){c.style.display='';a.textContent='▼'}else{c.style.display='none';a.textContent='▶'}">Scoring completo — 41 SGR <span class="toggle-arr" style="font-size:11px;margin-left:6px;color:var(--muted)">▼</span></div>
+<div style="overflow-x:auto">
+<table id="sc-full-table">
+<thead><tr>
+<th style="text-align:center">Tier</th><th>SGR</th><th>$B</th><th>Mora%</th><th>Apal</th><th>Calificación</th><th>Auditor</th><th style="text-align:center">Lím%</th>
+</tr></thead>
+<tbody id="sc-tbody"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title" style="cursor:pointer;user-select:none" onclick="var c=this.nextElementSibling;var a=this.querySelector('.toggle-arr');if(c.style.display==='none'){c.style.display='';a.textContent='▼'}else{c.style.display='none';a.textContent='▶'}">Metodología del Score <span class="toggle-arr" style="font-size:11px;margin-left:6px;color:var(--muted)">▼</span></div>
+<div class="sc-box" style="margin-top:8px">
+<div style="font-size:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-size:12px">
+<div>
+<div style="font-weight:600;margin-bottom:4px;color:var(--text)">1. Tamaño (más importante)</div>
+<div style="color:var(--muted);line-height:1.6">≥100B → -20<br>≥50B → -12<br>≥20B → -8<br>≥10B → -4<br>≥5B → -2<br>&lt;5B → 0</div>
+</div>
+<div>
+<div style="font-weight:600;margin-bottom:4px;color:var(--text)">2. Mora (segundo)</div>
+<div style="color:var(--muted);line-height:1.6">≥30% → +25<br>≥20% → +15<br>≥10% → +7<br>≥5% → +3<br>&lt;5% → 0</div>
+</div>
+<div>
+<div style="font-weight:600;margin-bottom:4px;color:var(--text)">3. Apalancamiento (tercero)</div>
+<div style="color:var(--muted);line-height:1.6">≥4.0x → +20<br>≥3.5x → +10<br>≥3.2x → +3<br>&lt;3.2x → 0</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+(function(){
+// Build sparkline gauges from RAW data
+document.querySelectorAll('.sc-gauges[data-sgr]').forEach(el=>{
+const name=el.dataset.sgr;
+const rows=RAW.filter(r=>r.sgr===name&&r.ym>='2025-01').sort((a,b)=>a.ym.localeCompare(b.ym));
+if(!rows.length)return;
+const last=rows[rows.length-1],first=rows[0];
+function sparkSVG(vals,col){
+if(!vals.length)return '';
+const mn=Math.min(...vals),mx=Math.max(...vals),rng=mx-mn||1;
+const w=100,h=24,pts=vals.map((v,i)=>[i/(vals.length-1)*w,h-((v-mn)/rng)*(h-4)-2]);
+let d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round"/></svg>';
+}
+function deltaStr(curr,prev,unit,invert,label){
+if(unit==='B'){const pct=prev>0?((curr-prev)/prev*100):0;const s=pct>=0?'+':'';const c=invert?(pct>=0?'#ff6b4a':'#0aac23'):(pct>=0?'#0aac23':'#ff6b4a');return '<span style="color:'+c+'">'+s+pct.toFixed(0)+'%</span> <span style="color:var(--muted)">'+label+'</span>';}
+const d=curr-prev;const s=d>=0?'+':'';const c=invert?(d>=0?'#ff6b4a':'#0aac23'):(d>=0?'#0aac23':'#ff6b4a');return '<span style="color:'+c+'">'+s+d.toFixed(unit==='x'?2:1)+unit+'</span> <span style="color:var(--muted)">'+label+'</span>';
+}
+function valCol(metric,val){
+if(metric==='fc')return val>=50?'#5b7fff':val>=10?'#5b9fff':'#888';
+if(metric==='mt')return val>=20?'#ff6b4a':val>=10?'#f5a623':val>=5?'#b0b8c8':'#0aac23';
+return val>=3.5?'#ff6b4a':val>=3.2?'#f5a623':'#0aac23';
+}
+const fcVals=rows.map(r=>r.fc/1e9),mtVals=rows.map(r=>r.mt),apVals=rows.map(r=>r.ap);
+const fcLast=fcVals[fcVals.length-1],mtLast=mtVals[mtVals.length-1],apLast=apVals[apVals.length-1];
+const fcPrev=fcVals.length>=2?fcVals[fcVals.length-2]:fcLast;
+const mtPrev=mtVals.length>=2?mtVals[mtVals.length-2]:mtLast;
+const apPrev=apVals.length>=2?apVals[apVals.length-2]:apLast;
+const fcCol=valCol('fc',fcLast),mtCol=valCol('mt',mtLast),apCol=valCol('ap',apLast);
+el.innerHTML=
+'<div class="sc-gauge"><div class="g-label">Fondo de Riesgo</div><div class="g-val" style="color:'+fcCol+'">$'+fcLast.toFixed(0)+'B</div><div class="g-delta">'+deltaStr(fcLast,fcPrev,'B',false,'vs mes ant.')+'</div><div class="g-spark">'+sparkSVG(fcVals,fcCol)+'</div></div>'+
+'<div class="sc-gauge"><div class="g-label">Mora Total</div><div class="g-val" style="color:'+mtCol+'">'+mtLast.toFixed(1)+'%</div><div class="g-delta">'+deltaStr(mtLast,mtPrev,'pp',true,'vs mes ant.')+'</div><div class="g-spark">'+sparkSVG(mtVals,mtCol)+'</div></div>'+
+'<div class="sc-gauge"><div class="g-label">Apalancamiento</div><div class="g-val" style="color:'+apCol+'">'+apLast.toFixed(2)+'x</div><div class="g-delta">'+deltaStr(apLast,apPrev,'x',true,'vs mes ant.')+'</div><div class="g-spark">'+sparkSVG(apVals,apCol)+'</div></div>';
+});
+const SCORING_DATA=[
+{s:'GARANTIZAR',fc:366,mt:14.3,ap:3.02,cal:'AAA (FIX)',aud:'Deloitte ✓',b4:1,sc:0,t:1,info:null},
+{s:'ACINDAR PYMES',fc:206.2,mt:17.6,ap:2.65,cal:'AAA (Mdy)',aud:'EY ✓',b4:1,sc:0,t:1},
+{s:'DON MARIO',fc:11.1,mt:5.0,ap:2.94,cal:'AA (FIX)',aud:'EY ⚠',b4:1,sc:0,t:1},
+{s:'ARGENPYMES',fc:201.3,mt:17.5,ap:3.17,cal:'AA+ (Mdy)',aud:'Crowe',b4:0,sc:0,t:2},
+{s:'POTENCIAR',fc:100.2,mt:3.8,ap:2.90,cal:'AA+ (Mdy)',aud:'Piccardo',b4:0,sc:0,t:2},
+{s:'GARANTÍAS BIND',fc:63.9,mt:12.5,ap:2.87,cal:'AA (FIX)',aud:'BDO',b4:0,sc:0,t:2},
+{s:'FINTECH',fc:55,mt:15.3,ap:3.21,cal:'AA (FIX)',aud:'Lisicki Litvin',b4:0,sc:0,t:2},
+{s:'CRECER',fc:32.8,mt:7.4,ap:3.13,cal:'A+ (FIX)',aud:'Crowe',b4:0,sc:0,t:3,info:'<b>Mejor candidata del T3.</b> Mora +2.8pp 12m pero estabilizó 6m (+0.4pp). Auditor Crowe (Tier 2). Si crece a >$50B sube a T2.'},
+{s:'AGROAVAL',fc:19.5,mt:1.6,ap:2.17,cal:'AA (FIX)',aud:'?',b4:0,sc:0,t:3,info:'Mora 1.6% (la mejor del sistema). AA de FIX. Sin info pública de socios ni auditor.'},
+{s:'AVAL RURAL',fc:19.5,mt:5.1,ap:2.85,cal:'AA.ar (Mdy)',aud:'?',b4:0,sc:0,t:3,info:'<b>Socios:</b> COFCO Intl (19.8%), Bco Industrial (42.8% FDR), Allaria (9.8%). 100% agro — riesgo climático. 94.7% RV en sit.1 BCRA. Mora mejoró 6m: -2.1pp.'},
+{s:'CAMPO AVAL',fc:13.7,mt:2.5,ap:3.17,cal:'AA- (FIX)',aud:'?',b4:0,sc:0,t:3,info:'Mora 2.5% (muy buena), mejorando 6m: -1.4pp. AA- de FIX.'},
+{s:'TREND',fc:11.9,mt:9.2,ap:2.97,cal:'A (FIX)',aud:'?',b4:0,sc:0,t:3,info:'Mora +8.1pp 12m pero estabilizó 6m. A de FIX. Fondo chico.'},
+{s:'UNIÓN',fc:11.8,mt:8.0,ap:2.79,cal:'S/C',aud:'?',b4:0,sc:0,t:3,info:'Métricas razonables. Sin calificación ni info pública.'},
+{s:'AFFIDAVIT',fc:11.2,mt:7.3,ap:2.41,cal:'A+.ar (Mdy)',aud:'?',b4:0,sc:0,t:3,info:'A+.ar Moody’s. Mora 7.3%, apal bajo 2.41x.'},
+{s:'PATAGONIA',fc:1.9,mt:4.8,ap:1.48,cal:'S/C',aud:'?',b4:0,sc:0,t:3,info:'Fondo micro ($1.9B), casi sin actividad.'},
+{s:'FID AVAL',fc:22.3,mt:17.8,ap:3.34,cal:'A.ar (Mdy)',aud:'?',b4:0,sc:2,t:3,info:'<b>Socios:</b> Grupo ST/BST (49.4% capital), Bco Industrial (21.4% FDR), Bco Ciudad (8.3%). +20 años. Sector: industria 41%, comercio 27%, agro 17%. <span style="color:#ff6b4a">Mora +6.3pp 6m.</span> Mkt share chico (0.5%, puesto 27°). Top 10 clientes = 28.3% RV.'},
+{s:'PODER',fc:11.1,mt:5.2,ap:3.42,cal:'A+ (UNT)',aud:'?',b4:0,sc:2,t:3,info:'A+ UNTREF (subió de A-). Gestión prudente FDR. FR disponible $9.2B dic-2025. Apal 3.42x (sobre borde).'},
+{s:'INNOVA',fc:17.9,mt:12.4,ap:2.77,cal:'A- (FIX)',aud:'?',b4:0,sc:3,t:3,info:'A- FIX. <span style="color:#ff6b4a">Mora +4pp 6m acelerando.</span> Vinculada a AFB Avales (Cohen, Mariva).'},
+{s:'ALIANZA',fc:13.7,mt:13.8,ap:3.08,cal:'S/C',aud:'?',b4:0,sc:3,t:3,info:'S/C. Mora alta pero mejorando: -3.9pp 6m.'},
+{s:'FIDEM',fc:12.3,mt:16.6,ap:3.0,cal:'BBB+ (FIX)',aud:'?',b4:0,sc:3,t:3,info:'BBB+ FIX. <span style="color:#ff6b4a">Mora +7.1pp 6m acelerando rápido.</span>'},
+{s:'NEUQUÉN PYMES',fc:11.9,mt:11.2,ap:2.4,cal:'A-.ar (Mdy)',aud:'?',b4:0,sc:3,t:3,info:'A-.ar Moody’s. Regional Neuquén. Apal bajo 2.4x.'},
+{s:'PROMOVER',fc:11.6,mt:10.7,ap:2.8,cal:'A-.ar (Mdy)',aud:'?',b4:0,sc:3,t:3,info:'A-.ar Moody’s. Crecimiento saludable de cartera.'},
+{s:'CREAR',fc:10.1,mt:13.8,ap:2.98,cal:'A-.ar (Mdy)',aud:'?',b4:0,sc:3,t:3,info:'A-.ar Moody’s. Parte de <b>Allaria Pymes</b> (Argenpymes + Pyme Aval + Afianzar + Crear).'},
+{s:'CONFIABLES',fc:1.2,mt:7.1,ap:3.04,cal:'A (UNT)',aud:'?',b4:0,sc:3,t:3,info:'A UNTREF. <b>Comprada por BIND Garantías (abr-2026).</b> Extensión del Grupo BIND. Sector avícola.'},
+{s:'FDO ESP. SANTA FE',fc:1.0,mt:7.5,ap:1.01,cal:'S/C',aud:'?',b4:0,sc:3,t:3,info:'Fondo fiduciario provincial. Micro ($1B).'},
+{s:'AVALES DEL CENTRO',fc:9.9,mt:14.8,ap:2.97,cal:'A- (FIX)',aud:'?',b4:0,sc:5,t:3,info:'A- FIX. Mora +7.4pp 12m.'},
+{s:'ZOFINGEN',fc:9.8,mt:12.4,ap:2.8,cal:'BBB+ (FIX)',aud:'?',b4:0,sc:5,t:3,info:'BBB+ FIX. Mora +10.4pp 12m.'},
+{s:'RESILIENCIA',fc:8.4,mt:16.0,ap:2.88,cal:'AA (UNT)',aud:'?',b4:0,sc:5,t:3,info:'AA UNTREF pero <span style="color:#ff6b4a">mora +8.6pp 6m, +13.1pp 12m.</span> Contradicción rating vs datos.'},
+{s:'CONAVAL',fc:7.9,mt:18.2,ap:3.11,cal:'A.ar (Mdy)',aud:'?',b4:0,sc:5,t:3,info:'A.ar Moody’s (mantiene pese a mora 18.2%).'},
+{s:'AVAL AR',fc:13.5,mt:16.4,ap:3.42,cal:'A+.ar (Mdy)',aud:'?',b4:0,sc:6,t:3,info:'<b>Subió A.ar→A+.ar</b> (oct-2024). Socio: <b>Max Capital</b> (~40%). 50% garantías USD (cobertura 64%). Recovery altas. Mora bruta alta históricamente.'},
+{s:'RIG AVALES',fc:3.3,mt:11.1,ap:2.41,cal:'S/C',aud:'?',b4:0,sc:7,t:3,info:'Fondo muy chico. Sin info pública.'},
+{s:'ARGENTINA CIUDAD',fc:9.0,mt:18.1,ap:3.25,cal:'S/C',aud:'?',b4:0,sc:8,t:3,info:'Nueva (arrancó 2024). Sin track record.'},
+{s:'MÓVIL',fc:20.1,mt:17.6,ap:3.98,cal:'A (UNT)',aud:'?',b4:0,sc:9,t:3,info:'<span style="color:#ff6b4a"><b>EN REVISIÓN ESPECIAL por UNTREF.</b></span> Apal 3.98x (rozando 4x). Mora +10.9pp 12m. Candidata a T4.'},
+{s:'CUYO AVAL',fc:16.3,mt:7.6,ap:3.93,cal:'A- (FIX)',aud:'?',b4:0,sc:9,t:3,info:'A- FIX. Mora 7.6% (razonable) pero <span style="color:#ff6b4a">apal 3.93x (casi 4x)</span>. Mora +3.9pp 6m.'},
+{s:'AVAL FÉRTIL',fc:4.2,mt:0.0,ap:3.67,cal:'A+.ar (Mdy)',aud:'?',b4:0,sc:10,t:3,info:'A+.ar Moody’s. Mora 0% (perfecta) pero apal 3.67x (alto). Combinación rara.'},
+{s:'FAE MENDOZA',fc:2.5,mt:6.4,ap:3.68,cal:'S/C',aud:'?',b4:0,sc:13,t:3,info:'Regional Mendoza. Fondo chico. Apal alto.'},
+{s:'AFB AVALES',fc:10.2,mt:24.6,ap:3.6,cal:'A+ (UNT)',aud:'?',b4:0,sc:21,t:4,info:'A+ UNTREF. Vinculada a Cohen, Mariva, Healtholders. <span style="color:#ff6b4a">Mora +9.4pp 6m.</span>'},
+{s:'AVALUAR',fc:7.4,mt:27.3,ap:3.66,cal:'S/C',aud:'?',b4:0,sc:23,t:4,info:'S/C. En deterioro.'},
+{s:'INTEGRA PYMES',fc:11.9,mt:31.9,ap:3.62,cal:'BBB+ (FIX)',aud:'Bértora',b4:0,sc:31,t:5,info:'BBB+ FIX. Auditor Bértora (local). <span style="color:#ff6b4a">Espiral de mora: +13pp 6m.</span>'},
+{s:'SOLIDUM',fc:4.2,mt:30.7,ap:3.53,cal:'A (FIX)',aud:'?',b4:0,sc:35,t:5,info:'<span style="color:#ff6b4a">A de FIX pero mora 30.7% (+21.6pp 6m) — downgrade inminente?</span>'},
+{s:'MILLS',fc:9.3,mt:47.2,ap:4.02,cal:'BBB (FIX)',aud:'?',b4:0,sc:43,t:5,info:'<span style="color:#ff6b4a"><b>Peor del sistema.</b> Mora 47.2% (+36pp 12m). Apal 4.02x (sobre tope). Colapso total.</span>'}
+];
+const limT={1:6,2:5,3:0,4:0,5:0};
+const tCls=['','ok','','','warn','bad'];
+const tLbl=['','T1','T2','T3','T4','T5'];
+const tb=document.getElementById('sc-tbody');
+if(tb){
+let prev=0;
+SCORING_DATA.forEach((d,i)=>{
+const tr=document.createElement('tr');
+if(d.t!==prev&&prev)tr.style.borderTop='2px solid var(--border)';
+prev=d.t;
+const calH=d.cal==='S/C'?'<span style="color:var(--muted)">S/C</span>':d.cal;
+const audH=d.b4?'<span style="color:#0aac23;font-weight:600">Big 4</span> '+d.aud:(d.aud==='?'?'<span style="color:var(--muted)">?</span>':d.aud);
+const lim=limT[d.t];
+const limH=lim>0?'<span style="color:#0aac23;font-weight:600">'+lim+'%</span>':'<span style="color:var(--muted)">—</span>';
+const hasInfo=d.t>=3&&d.info;
+const arrow=hasInfo?' <span style="font-size:9px;color:var(--muted)" id="arr-'+i+'">▶</span>':'';
+tr.innerHTML='<td style="text-align:center"><span class="pill '+tCls[d.t]+'">'+tLbl[d.t]+'</span></td>'+
+'<td'+(hasInfo?' style="cursor:pointer"':'')+'>'+d.s+arrow+'</td><td>'+d.fc.toFixed(1)+'</td>'+
+'<td>'+(d.mt>=20?'<span style="color:#ff6b4a">'+d.mt.toFixed(1)+'</span>':d.mt.toFixed(1))+'</td>'+
+'<td>'+(d.ap>=3.5?'<span style="color:#ff6b4a">'+d.ap.toFixed(2)+'x</span>':d.ap.toFixed(2)+'x')+'</td>'+
+'<td>'+calH+'</td><td>'+audH+'</td><td style="text-align:center">'+limH+'</td>';
+tb.appendChild(tr);
+if(hasInfo){
+const det=document.createElement('tr');
+det.id='det-'+i;
+det.style.display='none';
+det.innerHTML='<td colspan="8" style="padding:10px 16px 14px 32px;background:rgba(91,127,255,0.04);border-bottom:1px solid var(--border)"><div style="font-size:12px;line-height:1.6;color:var(--muted)">'+d.info+'</div></td>';
+tb.appendChild(det);
+tr.style.cursor='pointer';
+tr.addEventListener('click',()=>{
+const el=document.getElementById('det-'+i);
+const ar=document.getElementById('arr-'+i);
+if(el.style.display==='none'){el.style.display='';if(ar)ar.textContent='\u25bc';}else{el.style.display='none';if(ar)ar.textContent='\u25b6';}
+});
+}
+});
+}
+})();
 </script>
 
 <footer style="margin-top:32px;padding:16px 28px 24px;border-top:1px solid var(--border)">

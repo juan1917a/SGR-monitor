@@ -834,18 +834,18 @@ document.addEventListener('DOMContentLoaded',()=>{
 .sc-lim .v{font-size:22px;font-weight:600;margin:4px 0}
 .sc-lim .l{font-size:12px;font-weight:600}
 .sc-g{color:#0aac23}.sc-r{color:#ff6b4a}
-.sc-gauges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 4px}
-.sc-gauge{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
-.sc-gauge .g-label{font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
-.sc-gauge .g-val{font-size:16px;font-weight:700;margin-bottom:1px}
-.sc-gauge .g-delta{font-size:10px;font-weight:500;margin-bottom:4px}
-.sc-gauge .g-spark{height:24px}
+.sc-card-wrap{display:block}
+.sc-card-inner{display:flex;gap:12px}
+.sc-card-inner .sc-card-left{flex:1;min-width:0}
+.sc-card-inner .sc-gauges{display:flex;flex-direction:column;gap:10px;flex-shrink:0;width:300px}
+.sc-gauge{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.sc-gauge .g-label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.sc-gauge .g-val{font-size:28px;font-weight:700;margin-bottom:2px}
+.sc-gauge .g-delta{font-size:12px;font-weight:500;margin-bottom:6px}
+.sc-gauge .g-spark{height:44px}
 </style>
 
-<div class="sc-box">
-<h2>Scoring SGR v9 — Modelo Propio</h2>
-<p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">Calificación crediticia = dato informativo (no pesa). Auditor Big 4 confirmado en CNV = requisito excluyente para Tier 1.<br>Factores del scoring: <b style="color:var(--text)">Tamaño</b> (hasta -20pts) > <b style="color:var(--text)">Mora</b> (hasta +25pts) > <b style="color:var(--text)">Apalancamiento</b> (hasta +20pts). Score más bajo = mejor. Piso = 0.</p>
-</div>
+<div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">Scoring prioriza el análisis cuantitativo de <b style="color:var(--text)">auditores externos</b>, la <b style="color:var(--text)">mora</b> y el <b style="color:var(--text)">apalancamiento</b>. A su vez se analiza los <b style="color:var(--text)">socios protectores</b> y la <b style="color:var(--text)">diversificación</b> de la SGR. Tope: <span style="color:#0aac23;font-weight:600">6%</span> del fondo para Tier 1 y <span style="color:#5b9fff;font-weight:600">5%</span> para el resto.</div>
 
 <div class="sc-lim-grid">
 <div class="sc-lim"><div class="n">Tier 1</div><div class="v sc-g">3</div><div class="l sc-g">6%</div></div>
@@ -855,10 +855,10 @@ document.addEventListener('DOMContentLoaded',()=>{
 <div class="sc-lim"><div class="n">Tier 5</div><div class="v sc-r">3</div><div class="l" style="color:var(--muted)">0%</div></div>
 </div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t1">T1 · 6%</span> GARANTIZAR</h3>
 <div class="sc-meta"><span><b>Deloitte ✓</b></span><span>AAA (FIX) · AA(arg) FIX LP</span></div>
-<div class="sc-gauges" data-sgr="GARANTIZAR S.G.R."></div>
 <div class="sc-sect">📈 Tendencia (34 meses)</div>
 <div class="sc-trend">Mora: 3.7% → 8.7% → 14.3% <span class="sc-r">↑+5.6pp 12m</span> (estabilizó últimos 6m: +0.3pp)<br>
 Apal: 3.74x → 3.02x <span class="sc-g">↓-0.72x</span> · FC: 68B → 366B <span class="sc-g">↑5.4x</span></div>
@@ -873,11 +873,12 @@ Apal: 3.74x → 3.02x <span class="sc-g">↓-0.72x</span> · FC: 68B → 366B <s
 <li><span class="sc-tag sc-ty">⚠</span> Presión de downgrade: deterioro de calidad + suba persistente de apalancamiento</li>
 </ul>
 </div>
+</div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t1">T1 · 6%</span> ACINDAR PYMES</h3>
 <div class="sc-meta"><span><b>EY ✓</b></span><span>AAA.ar (Mdy) · AA-(arg) FIX LP</span></div>
-<div class="sc-gauges" data-sgr="ACINDAR PYMES S.G.R."></div>
 <div class="sc-sect">📈 Tendencia</div>
 <div class="sc-trend">Mora: 0.8% → 5.5% → 17.6% <span class="sc-r">↑+12.1pp 12m ↑+2.4pp 6m</span> ⚠ acelerando<br>
 Apal: 2.90x → 2.65x <span class="sc-g">↓-0.25x</span> · FC: 40B → 206B <span class="sc-g">↑5.1x</span></div>
@@ -892,11 +893,12 @@ Apal: 2.90x → 2.65x <span class="sc-g">↓-0.25x</span> · FC: 40B → 206B <s
 <li><span class="sc-tag sc-tr">−</span> Recovery 0% en último período (vs 416% año anterior)</li>
 </ul>
 </div>
+</div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t1">T1 · 6%</span> DON MARIO</h3>
 <div class="sc-meta"><span><b>EY ⚠</b></span><span>AA (FIX)</span></div>
-<div class="sc-gauges" data-sgr="DON MARIO S.G.R."></div>
 <div class="sc-sect">📈 Tendencia</div>
 <div class="sc-trend">Mora: 0.8% → 3.3% → 5.0% <span style="color:var(--amber)">↑+1.7pp 12m</span> (moderada)<br>
 Apal: 2.94x → 2.94x <span class="sc-g">→ estable</span> · FC: 4.3B → 11.1B <span class="sc-g">↑2.6x</span></div>
@@ -909,13 +911,14 @@ Apal: 2.94x → 2.94x <span class="sc-g">→ estable</span> · FC: 4.3B → 11.1
 <li><span class="sc-tag sc-ty">⚠</span> No calificada por Moody's</li>
 </ul>
 </div>
+</div>
 
 <div style="height:1px;background:var(--border);margin:20px 0"></div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t2">T2 · 5%</span> ARGENPYMES</h3>
 <div class="sc-meta"><span>Crowe ✓</span><span>AA+.ar (Mdy)</span></div>
-<div class="sc-gauges" data-sgr="ARGENPYMES S.G.R."></div>
 <div class="sc-sect">📈 Tendencia</div>
 <div class="sc-trend">Mora: 1.6% → 5.9% → 17.5% <span class="sc-r">↑+11.6pp 12m ↑+5.4pp 6m</span> ⚠⚠ acelerando rápido<br>
 Apal: 3.15x → 3.17x <span style="color:var(--amber)">→ estable</span> · FC: 32B → 201B <span class="sc-g">↑6.3x</span></div>
@@ -930,11 +933,12 @@ Apal: 3.15x → 3.17x <span style="color:var(--amber)">→ estable</span> · FC:
 <li><span class="sc-tag sc-ty">⚠</span> Sin Big 4 → no puede subir a T1</li>
 </ul>
 </div>
+</div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t2">T2 · 5%</span> POTENCIAR</h3>
 <div class="sc-meta"><span>Piccardo</span><span>AA+.ar (Mdy)</span></div>
-<div class="sc-gauges" data-sgr="POTENCIAR S.G.R."></div>
 <div class="sc-sect">📈 Tendencia</div>
 <div class="sc-trend">Mora: 0.9% → 2.8% → 3.8% <span class="sc-g">↑+1.0pp 12m</span> (controlada — la mejor del top 7)<br>
 Apal: 2.75x → 2.90x <span class="sc-g">→ estable</span> · FC: 20B → 100B <span class="sc-g">↑5.0x</span></div>
@@ -948,11 +952,12 @@ Apal: 2.75x → 2.90x <span class="sc-g">→ estable</span> · FC: 20B → 100B 
 <li><span class="sc-tag sc-ty">⚠</span> Si tuviera Big 4 sería la mejor candidata a T1</li>
 </ul>
 </div>
+</div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t2">T2 · 5%</span> GARANTÍAS BIND</h3>
 <div class="sc-meta"><span>BDO</span><span>AA (FIX)</span></div>
-<div class="sc-gauges" data-sgr="GARANTIAS BIND S.G.R."></div>
 <div class="sc-sect">📈 Tendencia</div>
 <div class="sc-trend">Mora: 1.0% → 3.7% → 12.5% <span class="sc-r">↑+8.8pp 12m</span><br>
 Apal: 3.05x → 2.87x <span class="sc-g">↓-0.18x</span> · FC: 10.3B → 63.9B <span class="sc-g">↑6.2x</span></div>
@@ -967,11 +972,12 @@ Apal: 3.05x → 2.87x <span class="sc-g">↓-0.18x</span> · FC: 10.3B → 63.9B
 <li><span class="sc-tag sc-ty">⚠</span> Dependencia del Grupo BIND y Banco Industrial</li>
 </ul>
 </div>
+</div>
 
+<div class="sc-card-wrap">
 <div class="sc-card">
 <h3><span class="sc-tier sc-t2">T2 · 5%</span> FINTECH</h3>
 <div class="sc-meta"><span>Lisicki Litvin ✓</span><span>AA (FIX)</span></div>
-<div class="sc-gauges" data-sgr="FINTECH S.G.R."></div>
 <div class="sc-sect">📈 Tendencia</div>
 <div class="sc-trend">Mora: 0.9% → 7.9% → 15.3% <span class="sc-r">↑+7.4pp 12m</span> (pero estabilizó últimos 6m: -0.9pp)<br>
 Apal: 3.31x → 3.21x <span class="sc-g">↓-0.10x</span> · FC: 10.9B → 55B <span class="sc-g">↑5.0x</span></div>
@@ -982,6 +988,7 @@ Apal: 3.31x → 3.21x <span class="sc-g">↓-0.10x</span> · FC: 10.9B → 55B <
 <li><span class="sc-tag sc-ty">⚠</span> Apal cercano al borde: 3.21x (cerca de 3.2x)</li>
 <li><span class="sc-tag sc-ty">⚠</span> No calificada por Moody's</li>
 </ul>
+</div>
 </div>
 
 <div style="height:1px;background:var(--border);margin:20px 0"></div>
@@ -1035,7 +1042,27 @@ Apal: 3.31x → 3.21x <span class="sc-g">↓-0.10x</span> · FC: 10.9B → 55B <
 
 <script>
 (function(){
-// Build sparkline gauges from RAW data
+// Build sparkline gauges INSIDE each sc-card
+const sgrMap={'GARANTIZAR':'GARANTIZAR S.G.R.','ACINDAR PYMES':'ACINDAR PYMES S.G.R.','DON MARIO':'DON MARIO S.G.R.','ARGENPYMES':'ARGENPYMES S.G.R.','POTENCIAR':'POTENCIAR S.G.R.','GARANT\u00cdAS BIND':'GARANTIAS BIND S.G.R.','FINTECH':'FINTECH S.G.R.'};
+document.querySelectorAll('.sc-card-wrap .sc-card').forEach(card=>{
+const h3=card.querySelector('h3');
+if(!h3)return;
+const label=h3.textContent.replace(/T[12]\s*·\s*[56]%\s*/,'').trim();
+const rawName=sgrMap[label];
+if(!rawName)return;
+// Wrap existing content in sc-card-inner
+const inner=document.createElement('div');
+inner.className='sc-card-inner';
+const left=document.createElement('div');
+left.className='sc-card-left';
+while(card.firstChild)left.appendChild(card.firstChild);
+const gaugeDiv=document.createElement('div');
+gaugeDiv.className='sc-gauges';
+gaugeDiv.dataset.sgr=rawName;
+inner.appendChild(left);
+inner.appendChild(gaugeDiv);
+card.appendChild(inner);
+});
 document.querySelectorAll('.sc-gauges[data-sgr]').forEach(el=>{
 const name=el.dataset.sgr;
 const rows=RAW.filter(r=>r.sgr===name&&r.ym>='2025-01').sort((a,b)=>a.ym.localeCompare(b.ym));
